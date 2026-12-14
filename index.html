@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Airframe: Private aircraft collection</title>
+  <meta name="description" content="Explore private aircraft in 8K. Compare range, passenger capacity and historical prices in this independent demonstration catalog.">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="assets/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/wing.svg">
+  <noscript><style>.js {display:none}</style></noscript>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wing" viewBox="0 0 48 32"><path fill="currentColor" stroke="none" d="M0 5 48 0 25 31l-5-7 15-15-18 12-5-7L34 7 8 11Z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5.4 5.4 0 0 0-7.7 0L12 7 10.8 5.8a5.4 5.4 0 0 0-7.6 7.7L12 22l8.8-8.5a5.4 5.4 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="range" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.6 7.4-3 6.2-6.2 3 3-6.2Z"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.7M18.5 14.7c2.2.8 3.5 2.2 3.5 4.3v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+  </svg>
+  <main>
+    <section class="hero" id="top" aria-label="Featured aircraft">
+      <picture id="poster">
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/er-mobile.webp">
+        <img fetchpriority="high" src="assets/er-wide.webp" alt="Gulfstream G650ER on the apron at Frederick Municipal Airport">
+      </picture>
+      <div class="container stage">
+        <header>
+          <a class="brand" href="#top"><svg aria-hidden="true"><use href="#wing"/></svg>Airframe</a>
+          <div class="tools">
+            <button id="saved" class="pill outline js"><svg aria-hidden="true"><use href="#heart"/></svg>Saved<span id="count" hidden></span></button>
+            <button id="toggle" class="circle js" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+          </div>
+          <nav id="links" aria-label="Main"><a href="#collection">Collection</a><a href="#compare">Compare</a><a href="#about">About</a></nav>
+        </header>
+        <div class="caption">
+          <div aria-live="polite" aria-atomic="true">
+            <h1>Gulfstream G650ER</h1>
+            <p class="facts"><span id="price">$70,500,000</span><span><svg aria-hidden="true"><use href="#range"/></svg><span id="distance">7,500 nm</span></span><span><svg aria-hidden="true"><use href="#people"/></svg><span id="capacity">19 passengers</span></span></p>
+          </div>
+          <div class="controls">
+            <a class="pill primary" id="view" href="#er">View aircraft <svg aria-hidden="true"><use href="#open"/></svg></a>
+            <div class="pager js">
+              <div class="sequence num" aria-hidden="true"><span id="current">01</span><span class="track"></span><span>05</span></div>
+              <button id="prev" class="circle" aria-label="Previous aircraft"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button id="next" class="circle" aria-label="Next aircraft"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="collection" class="container">
+      <div class="heading">
+        <h2>Aircraft collection</h2>
+        <div class="filters js" role="group" aria-label="Filter by manufacturer">
+          <button aria-pressed="true">All aircraft</button><button aria-pressed="false">Gulfstream</button><button aria-pressed="false">Cessna</button>
+        </div>
+      </div>
+      <p class="note">Demo listings with historical prices in USD. These aircraft are not for sale.</p>
+      <div class="fleet">
+        <article id="excel" data-range="2,100" data-passengers="10" data-basis="1999 unit price" data-source="https://en.wikipedia.org/wiki/Cessna_Citation_Excel">
+          <a class="photo reveal" href="assets/excel-8k.jpg" target="_blank" rel="noopener" aria-label="Open Cessna Citation Excel photo in 8K">
+            <img loading="lazy" src="assets/excel-800.webp" srcset="assets/excel-800.webp 800w, assets/excel-1600.webp 1600w" sizes="(max-width: 48rem) 92vw, 46vw" alt="Front view of a blue and white Citation Excel at Frederick">
+            <span>8K <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <button class="save circle js" aria-label="Save Cessna Citation Excel" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+          <h3><a href="#compare" data-detail="excel">Cessna Citation Excel<svg aria-hidden="true"><use href="#open"/></svg></a></h3>
+          <p class="summary"><strong>$8,700,000</strong><span>2,100 nm</span><span>10 seats</span></p>
+        </article>
+        <article id="g550" data-range="6,750" data-passengers="19" data-basis="2021 equipped price" data-source="https://en.wikipedia.org/wiki/Gulfstream_G550">
+          <a class="photo reveal" href="assets/g550-8k.jpg" target="_blank" rel="noopener" aria-label="Open Gulfstream G550 photo in 8K">
+            <img loading="lazy" src="assets/g550-800.webp" srcset="assets/g550-800.webp 800w, assets/g550-1600.webp 1600w" sizes="(max-width: 48rem) 92vw, 46vw" alt="G550 in profile on the apron at Marana Regional Airport">
+            <span>8K <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <button class="save circle js" aria-label="Save Gulfstream G550" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+          <h3><a href="#compare" data-detail="g550">Gulfstream G550<svg aria-hidden="true"><use href="#open"/></svg></a></h3>
+          <p class="summary"><strong>$54,500,000</strong><span>6,750 nm</span><span>19 seats</span></p>
+        </article>
+        <article id="g650" data-range="7,000" data-passengers="19" data-basis="2023 equipped price" data-source="https://en.wikipedia.org/wiki/Gulfstream_G650">
+          <a class="photo reveal" href="assets/g650-8k.jpg" target="_blank" rel="noopener" aria-label="Open Gulfstream G650 photo in 8K">
+            <img loading="lazy" src="assets/g650-800.webp" srcset="assets/g650-800.webp 800w, assets/g650-1600.webp 1600w" sizes="(max-width: 48rem) 92vw, 46vw" alt="Swept wing and silver tail of a Gulfstream G650">
+            <span>8K <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <button class="save circle js" aria-label="Save Gulfstream G650" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+          <h3><a href="#compare" data-detail="g650">Gulfstream G650<svg aria-hidden="true"><use href="#open"/></svg></a></h3>
+          <p class="summary"><strong>$68,500,000</strong><span>7,000 nm</span><span>19 seats</span></p>
+        </article>
+        <article id="iv" data-range="4,220" data-passengers="19" data-basis="2018 asking range for 1990 to 1992 models" data-source="https://en.wikipedia.org/wiki/Gulfstream_IV">
+          <a class="photo reveal" href="assets/iv-8k.jpg" target="_blank" rel="noopener" aria-label="Open Gulfstream IV photo in 8K">
+            <img loading="lazy" src="assets/iv-800.webp" srcset="assets/iv-800.webp 800w, assets/iv-1600.webp 1600w" sizes="(max-width: 48rem) 92vw, 46vw" alt="Low angle view of a Gulfstream IV at Van Nuys">
+            <span>8K <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <button class="save circle js" aria-label="Save Gulfstream IV" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+          <h3><a href="#compare" data-detail="iv">Gulfstream IV<svg aria-hidden="true"><use href="#open"/></svg></a></h3>
+          <p class="summary"><strong>$1.6M to $4.4M</strong><span>4,220 nm</span><span>19 seats</span></p>
+        </article>
+        <article id="er" data-range="7,500" data-passengers="19" data-basis="2023 equipped price" data-source="https://en.wikipedia.org/wiki/Gulfstream_G650">
+          <a class="photo reveal" href="assets/er-8k.jpg" target="_blank" rel="noopener" aria-label="Open Gulfstream G650ER photo in 8K">
+            <img loading="lazy" src="assets/er-800.webp" srcset="assets/er-800.webp 800w, assets/er-1600.webp 1600w" sizes="95vw" alt="White Gulfstream G650ER beneath broken clouds in Maryland">
+            <span>8K <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <button class="save circle js" aria-label="Save Gulfstream G650ER" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+          <h3><a href="#compare" data-detail="er">Gulfstream G650ER<svg aria-hidden="true"><use href="#open"/></svg></a></h3>
+          <p class="summary"><strong>$70,500,000</strong><span>7,500 nm</span><span>19 seats</span></p>
+        </article>
+      </div>
+    </section>
+    <section id="compare">
+      <div class="container">
+        <h2>Compare aircraft</h2>
+        <p class="note">Maximum passenger counts and published ranges vary with configuration.</p>
+        <table>
+          <thead><tr><th>Aircraft</th><th>Passengers</th><th>Range</th><th>Price (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#er" data-detail="er">Gulfstream G650ER</a></th><td>19</td><td>7,500 nm</td><td>$70,500,000</td></tr>
+            <tr><th scope="row"><a href="#excel" data-detail="excel">Cessna Citation Excel</a></th><td>10</td><td>2,100 nm</td><td>$8,700,000</td></tr>
+            <tr><th scope="row"><a href="#g550" data-detail="g550">Gulfstream G550</a></th><td>19</td><td>6,750 nm</td><td>$54,500,000</td></tr>
+            <tr><th scope="row"><a href="#g650" data-detail="g650">Gulfstream G650</a></th><td>19</td><td>7,000 nm</td><td>$68,500,000</td></tr>
+            <tr><th scope="row"><a href="#iv" data-detail="iv">Gulfstream IV</a></th><td>19</td><td>4,220 nm</td><td>$1.6M to $4.4M</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="about" class="container">
+      <div class="heading"><h2>About Airframe</h2><p>A private jet showroom in 8K. Save your favorites on this device, then open a model for its reference price and specifications.</p></div>
+      <a class="photo reveal" href="assets/sunset-8k.jpg" target="_blank" rel="noopener" aria-label="Open sunset photograph in 8K">
+        <img loading="lazy" src="assets/sunset-800.webp" srcset="assets/sunset-800.webp 800w, assets/sunset-1600.webp 1600w" sizes="95vw" alt="Evening sun on the tail of a Gulfstream IV in Maryland">
+        <span>8K <svg aria-hidden="true"><use href="#expand"/></svg></span>
+      </a>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="heading"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#wing"/></svg>Airframe</a><a href="#top">Back to top</a></div>
+      <p>Design demonstration only. No sales or inquiries are processed.</p>
+      <details data-credits><summary>Photography and sources</summary>
+        <p>Photographs via Wikimedia Commons. Crops, color adjustments and extended backgrounds share the original licenses.</p>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Gulfstream_650ER_N585GS_FDK_MD1.jpg">G650ER by Acroterion</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Cessna_Citation_Excel_N508UP_FDK_MD2.jpg">Excel by Acroterion</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:N2120_Gulfstream_G550,_Marana_Regional_03-01-26_(55159444853).jpg">G550 by Duncan Kirk</a> (<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Gulfstream_G650_N657FX_FDK_MD4.jpg">G650 by Acroterion</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:N746MN_Gulfstream_G-IV.jpg">Gulfstream IV by N748MN</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Gulfstream_IV_N700FJ_Gulfstream_GIV_FDK_MD1.jpg">Sunset by Acroterion</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+        </ul>
+        <p>Historical model prices and specifications come from the Wikipedia references linked in each aircraft profile. Photos illustrate models, not individual valuations.</p>
+      </details>
+    </div>
+  </footer>
+  <dialog aria-labelledby="dialog-title">
+    <button id="dismiss" class="circle" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="dialog-title"></h2>
+    <div id="details"></div>
+  </dialog>
+  <template id="profile">
+    <dl></dl>
+    <a class="source" target="_blank" rel="noopener">Price and specification source</a>
+    <details class="inquiry"><summary>Preview inquiry</summary>
+      <p>This demo cannot send messages.</p>
+      <label for="draft">Inquiry draft</label><textarea id="draft" rows="5"></textarea>
+    </details>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>

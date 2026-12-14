@@ -1,0 +1,6 @@
+.work/
+.venv/
+.hallmark/
+GATES.md
+node_modules/
+.DS_Store

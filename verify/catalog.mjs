@@ -1,0 +1,35 @@
+import {load} from './site.mjs';
+import assert from 'node:assert/strict';
+const {$,all,w} = load();
+const models = all('article');
+assert.equal(models.length,5);
+assert.match($('.note').textContent,/not for sale/);
+const seen = new Set();
+for (let i=0;i<models.length;i++) {
+  const item = $($('#view').hash);
+  const name = item.querySelector('h3').textContent;
+  seen.add(name);
+  assert.equal($('h1').textContent,name);
+  assert.equal($('#price').textContent,item.querySelector('strong').textContent);
+  assert.match($('#price').textContent,/^\$[0-9]/);
+  $('#view').click();
+  assert($('dialog').open);
+  assert.equal($('#dialog-title').textContent,name);
+  assert.match($('.source').href,/^https:\/\/en.wikipedia.org\/wiki\//);
+  assert.match($('#details dl').textContent,/(19|20)\d{2}/);
+  assert($('#draft').value.includes(name));
+  assert.match($('.inquiry').textContent,/cannot send/);
+  $('#dismiss').click();
+  assert(!$('dialog').open);
+  $('#next').click();
+}
+assert.equal(seen.size,models.length);
+assert.equal($('#view').hash,'#er');
+$('#prev').click();assert.equal($('#view').hash,'#iv');
+$('.filters button:last-child').click();assert.deepEqual(models.filter(i=>!i.hidden).map(i=>i.id),['excel']);
+$('.filters button').click();assert(models.every(i=>!i.hidden));
+$('#excel .save').click();$('#saved').click();assert($('.saved-row').textContent.includes('Citation Excel'));
+$('.saved-row button:last-child').click();assert.equal(w.localStorage.getItem('airframe-saved'),'[]');
+$('#dismiss').click();$('#toggle').click();assert($('#links').classList.contains('open'));
+$('tbody a').click();assert.equal($('#dialog-title').textContent,'Gulfstream G650ER');
+console.log('catalog interactions verified');
